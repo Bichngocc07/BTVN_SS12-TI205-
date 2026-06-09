@@ -1,4 +1,3 @@
-# Khởi tạo cơ sở dữ liệu danh sách tài khoản tiết kiệm TechBank ban đầu
 saving_accounts = [
     {
         "account_id": "STK001",
@@ -34,16 +33,13 @@ while True:
     choice_str = input("> Mời bạn chọn chức năng (1-7): ").strip()
     print("-" * 50)
     
-    # --- BẪY 8: Menu Validation ---
     if choice_str not in ["1", "2", "3", "4", "5", "6", "7"]:
         print("[LỖI] Lựa chọn không hợp lệ, vui lòng nhập lại!")
         continue
         
     choice = int(choice_str)
     
-    # =========================================================================
     # CHỨC NĂNG 1: XEM DANH SÁCH SỔ TIẾT KIỆM
-    # =========================================================================
     if choice == 1:
         if len(saving_accounts) == 0:
             print("Danh sách sổ tiết kiệm hiện đang trống.")
@@ -53,14 +49,12 @@ while True:
                 acc = saving_accounts[i]
                 print(f"{i+1}. Mã sổ: {acc['account_id']} | Khách hàng: {acc['customer_name']} | Gốc: {acc['balance']:,}đ | Kỳ hạn: {acc['term_months']} tháng | Lãi suất: {acc['interest_rate']}%/năm | Trạng thái: {acc['status']}")
                 
-    # =========================================================================
     # CHỨC NĂNG 2: MỞ SỔ TIẾT KIỆM MỚI
-    # =========================================================================
     elif choice == 2:
         print("--- MỞ SỔ TIẾT KIỆM MỚI ---")
         new_id = input("Nhập mã số sổ mới: ").strip().upper()
         
-        # --- BẪY 1: Kiểm tra trùng mã số sổ ---
+        # --- BẪY 1: Kiểm tra trùng mã số sổ 
         is_duplicate = False
         for acc in saving_accounts:
             if acc["account_id"] == new_id:
@@ -148,9 +142,8 @@ while True:
             
         print(f"Cập nhật thông tin sổ {search_id} thành công!")
 
-    # =========================================================================
     # CHỨC NĂNG 4: TẤT TOÁN TÀI KHOẢN SỔ TIẾT KIỆM
-    # =========================================================================
+    
     elif choice == 4:
         print("--- TẤT TOÁN TÀI KHOẢN SỔ TIẾT KIỆM ---")
         close_id = input("Nhập mã số sổ muốn tất toán: ").strip().upper()
@@ -172,7 +165,6 @@ while True:
         found_acc["status"] = "closed"
         print(f" Đã tất toán thành công sổ {close_id}. Trạng thái tài khoản đổi sang: CLOSED.")
 
-    # =========================================================================
     # CHỨC NĂNG 5: TÍNH LÃI DỰ KIẾN KHI ĐẾN HẠN
     # =========================================================================
     elif choice == 5:
@@ -199,9 +191,8 @@ while True:
         print(f" - Tiền lãi nhận: {interest:,} VNĐ")
         print(f" -> TỔNG TIỀN NHẬN VỀ: {total_receive:,} VNĐ")
 
-    # =========================================================================
+    
     # CHỨC NĂNG 6: KIỂM TRA ĐIỀU KIỆN RÚT TRƯỚC HẠN
-    # =========================================================================
     elif choice == 6:
         print("--- KIỂM TRA ĐIỀU KIỆN RÚT TRƯỚC HẠN ---")
         check_id = input("Nhập mã số sổ cần rút trước hạn: ").strip().upper()
@@ -242,10 +233,9 @@ while True:
         print(f" - Tiền lãi nhận thực tế: {penalty_interest:,} VNĐ")
         print(f" -> TỔNG TIỀN THU HỒI   : {total_receive:,} VNĐ")
 
-    # =========================================================================
     # CHỨC NĂNG 7: THOÁT CHƯƠNG TRÌNH
     # =========================================================================
     elif choice == 7:
         print("\nThoát chương trình hệ thống.")
-        print("🙏 Cảm ơn bạn đã sử dụng cổng giao dịch lõi TechBank. Hẹn gặp lại!")
+        print("Cảm ơn bạn đã sử dụng cổng giao dịch lõi TechBank. Hẹn gặp lại!")
         break
